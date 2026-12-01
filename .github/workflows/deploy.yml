@@ -2,7 +2,7 @@ name: Deploy static content to Pages
 
 on:
   push:
-    branches: ['main'] # или 'master', если ваша ветка так называется
+    branches: ['master'] # или 'master', если ваша ветка так называется
   workflow_dispatch:
 
 permissions:
