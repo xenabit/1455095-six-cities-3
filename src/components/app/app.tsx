@@ -34,7 +34,7 @@ function App() {
   }
 
   return (
-    <HistoryRouter history={browserHistory}>
+    <HistoryRouter basename="/1455095-six-cities-3" history={browserHistory}>
       <Routes>
         <Route path={AppRoute.Root} element={<Layout />}>
           <Route index element={<Main offers={offers} />} />
