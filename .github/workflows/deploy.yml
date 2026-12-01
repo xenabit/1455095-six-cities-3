@@ -2,7 +2,7 @@ name: Deploy static content to Pages
 
 on:
   push:
-    branches: ['master'] # или 'master', если ваша ветка так называется
+    branches: ['master'] # Убедитесь, что здесь ваша ветка
   workflow_dispatch:
 
 permissions:
@@ -15,10 +15,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  # 1. Job для сборки и загрузки артефакта
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -38,6 +36,15 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: './dist'
+
+  # 2. Job для деплоя
+  deploy:
+    needs: build # Ждем завершения сборки
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
